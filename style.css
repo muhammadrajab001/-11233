@@ -1,23 +1,24 @@
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   font-family: Inter, system-ui, sans-serif;
-<<<<<<< HEAD
   color: #16222E;
-=======
->>>>>>> 07bc0ad928e685cb28bd56726762cd43eaeaee77
+  background: #f4f6f9;
 }
 
-/* тёмный фон баннера (для примера) */
 .hero {
-<<<<<<< HEAD
   padding: 68px 34px;
 }
 
-/* ---- карточка ---- */
+/* Карточка */
 .wcard {
-  box-sizing: border-box;
   width: 100%;
   max-width: 580px;
+  margin: 0 auto;
   background: #fff;
   border: 1px solid #DDE3EA;
   border-radius: 12px;
@@ -26,6 +27,7 @@ body {
   color: #0F2A47;
 }
 
+/* Заголовок */
 .wcard__head {
   display: flex;
   justify-content: space-between;
@@ -33,21 +35,42 @@ body {
   gap: 12px;
   margin-bottom: 16px;
 }
-.wcard__city { font-size: 18px; font-weight: 700; }
-.wcard__time { font-size: 13px; color: #4A5968; }
 
-/* ---- текущая погода ---- */
+.wcard__city {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.wcard__time {
+  font-size: 13px;
+  color: #4A5968;
+}
+
+/* Текущая погода */
 .wcard__main {
   display: flex;
   align-items: center;
   gap: 16px;
   margin-bottom: 16px;
 }
-.wcard__icon { flex: none; }
-.wcard__temp { font-size: 48px; font-weight: 700; line-height: 1; }
-.wcard__cond { margin-top: 6px; font-size: 16px; color: #4A5968; }
 
-/* ---- «что будет дальше» ---- */
+.wcard__icon {
+  flex: none;
+}
+
+.wcard__temp {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.wcard__cond {
+  margin-top: 6px;
+  font-size: 16px;
+  color: #4A5968;
+}
+
+/* Прогноз */
 .wcard__summary {
   margin: 0 0 16px;
   padding-left: 12px;
@@ -55,9 +78,12 @@ body {
   font-weight: 600;
   line-height: 1.4;
 }
-.wcard__summary:empty { display: none; }
 
-/* ---- влажность, ветер, ощущается ---- */
+.wcard__summary:empty {
+  display: none;
+}
+
+/* Влажность, ветер, ощущается */
 .wcard__stats {
   list-style: none;
   margin: 0 0 20px;
@@ -66,6 +92,7 @@ body {
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
 }
+
 .wcard__stats li {
   display: flex;
   flex-direction: column;
@@ -76,10 +103,18 @@ body {
   font-size: 12px;
   color: #4A5968;
 }
-.wcard__stats svg { color: #0F2A47; margin-bottom: 4px; }
-.wcard__stats b { font-size: 16px; color: #0F2A47; }
 
-/* ---- ближайшие часы ---- */
+.wcard__stats svg {
+  color: #0F2A47;
+  margin-bottom: 4px;
+}
+
+.wcard__stats b {
+  font-size: 16px;
+  color: #0F2A47;
+}
+
+/* Ближайшие часы */
 .wcard__hours {
   list-style: none;
   margin: 0;
@@ -90,6 +125,7 @@ body {
   gap: 4px;
   text-align: center;
 }
+
 .wcard__hours li {
   display: flex;
   flex-direction: column;
@@ -97,41 +133,44 @@ body {
   gap: 6px;
   font-size: 13px;
 }
-.wcard__hours span { font-size: 12px; color: #4A5968; }
-.wcard__hours b { font-weight: 600; }
-=======
-  padding: 48px 24px;
+
+.wcard__hours span {
+  font-size: 12px;
+  color: #4A5968;
 }
 
-/* плашка с приветствием и погодой */
-.greet {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  background: rgba(255, 255, 255, 0.1);
-  color: #000;
-  border-radius: 24px;
-  padding: 8px 18px 8px 14px;
-  font-size: 18px;
+.wcard__hours b {
   font-weight: 600;
-  line-height: 1.4;
 }
 
-.greet svg {
-  flex: none;
-}
+/* Адаптация для телефонов */
+@media (max-width: 480px) {
+  .hero {
+    padding: 24px 12px;
+  }
 
-/* блок с погодой: "Душанбе +10°C" */
-.greet__weather {
-  font-weight: 500;
-  color: #000;
-  border-left: 1px solid #38557A;
-  padding-left: 10px;
-}
+  .wcard {
+    padding: 18px;
+  }
 
-/* пока погода не загрузилась, блок и разделитель скрыты */
-.greet__weather:empty {
-  display: none;
+  .wcard__temp {
+    font-size: 40px;
+  }
+
+  .wcard__stats {
+    gap: 5px;
+  }
+
+  .wcard__stats li {
+    padding: 8px 6px;
+    font-size: 11px;
+  }
+
+  .wcard__stats b {
+    font-size: 14px;
+  }
+
+  .wcard__hours li {
+    font-size: 11px;
+  }
 }
->>>>>>> 07bc0ad928e685cb28bd56726762cd43eaeaee77
