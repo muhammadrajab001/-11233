@@ -1,79 +1,59 @@
-
 <!DOCTYPE html>
 <html lang="tg">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Обу ҳаво — Душанбе</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Полоса погоды</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <section class="hero">
-    <article class="wcard" aria-label="Обу ҳаво">
+  <section class="wband" aria-label="Обу ҳаво">
+    <div class="wband__inner">
 
-      <header class="wcard__head">
-        <span class="wcard__city">Душанбе</span>
-        <span class="wcard__time" id="w-time">—</span>
-      </header>
+      <div class="wband__top">
 
-      <div class="wcard__main">
-        <svg class="wcard__icon"
-             width="64"
-             height="64"
-             viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="1.6"
-             stroke-linecap="round"
-             stroke-linejoin="round"
-             aria-hidden="true">
-          <path id="w-icon" d=""></path>
-        </svg>
-
-        <div>
-          <div class="wcard__temp" id="w-temp">—</div>
-          <div class="wcard__cond" id="w-cond">Боргирӣ...</div>
+        <!-- сейчас: значок, температура, состояние, город -->
+        <div class="wband__now">
+          <svg class="wband__icon" width="72" height="72" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path id="w-icon" d=""></path>
+          </svg>
+          <div>
+            <div class="wband__temp" id="w-temp">—</div>
+            <div class="wband__cond" id="w-cond"></div>
+          </div>
+          <div class="wband__place">
+            <span class="wband__city">Душанбе</span>
+            <span class="wband__time" id="w-time"></span>
+          </div>
         </div>
+
+        <!-- что будет дальше, например: «Абрнок то 18:00, баъд борон» -->
+        <p class="wband__summary" id="w-summary"></p>
+
+        <!-- влажность, ветер, ощущается -->
+        <ul class="wband__stats">
+          <li>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            <div><span>Намнокӣ</span><b id="w-hum">—</b></div>
+          </li>
+          <li>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+            <div><span>Шамол</span><b id="w-wind">—</b></div>
+          </li>
+          <li>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+            <div><span>Ҳис мешавад</span><b id="w-feels">—</b></div>
+          </li>
+        </ul>
+
       </div>
 
-      <p class="wcard__summary" id="w-summary"></p>
+      <!-- ближайшие часы (заполняется скриптом) -->
+      <ol class="wband__hours" id="w-hours"></ol>
 
-      <ul class="wcard__stats">
-        <li>
-          <svg width="20" height="20" viewBox="0 0 24 24"
-               fill="none" stroke="currentColor" stroke-width="1.8"
-               stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
-          </svg>
-          <span>Намнокӣ</span>
-          <b id="w-hum">—</b>
-        </li>
-
-        <li>
-          <svg width="20" height="20" viewBox="0 0 24 24"
-               fill="none" stroke="currentColor" stroke-width="1.8"
-               stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/>
-          </svg>
-          <span>Шамол</span>
-          <b id="w-wind">—</b>
-        </li>
-
-        <li>
-          <svg width="20" height="20" viewBox="0 0 24 24"
-               fill="none" stroke="currentColor" stroke-width="1.8"
-               stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
-          </svg>
-          <span>Ҳис мешавад</span>
-          <b id="w-feels">—</b>
-        </li>
-      </ul>
-
-      <ol class="wcard__hours" id="w-hours"></ol>
-
-    </article>
+    </div>
   </section>
 
   <script src="script.js"></script>

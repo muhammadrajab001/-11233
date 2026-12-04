@@ -1,176 +1,123 @@
-
-* {
-  box-sizing: border-box;
-}
-
 body {
   margin: 0;
   font-family: Inter, system-ui, sans-serif;
-  color: #16222E;
-  background: #f4f6f9;
-}
-
-.hero {
-  padding: 68px 34px;
-}
-
-/* Карточка */
-.wcard {
-  width: 100%;
-  max-width: 580px;
-  margin: 0 auto;
   background: #fff;
-  border: 1px solid #DDE3EA;
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 8px 24px rgba(15, 42, 71, 0.18);
-  color: #0F2A47;
 }
 
-/* Заголовок */
-.wcard__head {
+/* ---- полоса погоды на всю ширину страницы ---- */
+.wband {
+  color: #000;
+  padding: 32px 0;
+}
+
+/* содержимое выровнено по сетке сайта; уберите max-width, чтобы растянуть до краёв */
+.wband__inner {
+  box-sizing: border-box;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.wband__top {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  margin-bottom: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px 40px;
+  margin-bottom: 24px;
 }
 
-.wcard__city {
-  font-size: 18px;
-  font-weight: 700;
-}
-
-.wcard__time {
-  font-size: 13px;
-  color: #4A5968;
-}
-
-/* Текущая погода */
-.wcard__main {
+/* ---- сейчас ---- */
+.wband__now {
   display: flex;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 16px;
+  gap: 20px;
 }
+.wband__icon { flex: none; }
+.wband__temp { font-size: 56px; font-weight: 700; line-height: 1; }
+.wband__cond { margin-top: 6px; font-size: 16px; color: #B9C8D9; }
 
-.wcard__icon {
-  flex: none;
-}
-
-.wcard__temp {
-  font-size: 48px;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.wcard__cond {
-  margin-top: 6px;
-  font-size: 16px;
-  color: #4A5968;
-}
-
-/* Прогноз */
-.wcard__summary {
-  margin: 0 0 16px;
-  padding-left: 12px;
-  border-left: 4px solid #F2B705;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.wcard__summary:empty {
-  display: none;
-}
-
-/* Влажность, ветер, ощущается */
-.wcard__stats {
-  list-style: none;
-  margin: 0 0 20px;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-
-.wcard__stats li {
+.wband__place {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  background: #F4F6F9;
-  border-radius: 8px;
-  padding: 10px;
-  font-size: 12px;
-  color: #4A5968;
+  padding-left: 20px;
+  border-left: 1px solid #38557A;
 }
+.wband__city { font-size: 20px; font-weight: 700; }
+.wband__time { font-size: 13px; color: #B9C8D9; }
 
-.wcard__stats svg {
-  color: #0F2A47;
-  margin-bottom: 4px;
+/* ---- что будет дальше ---- */
+.wband__summary {
+  flex: 1 1 240px;
+  margin: 0;
+  padding-left: 14px;
+  border-left: 4px solid #F2B705;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
 }
+.wband__summary:empty { display: none; }
 
-.wcard__stats b {
-  font-size: 16px;
-  color: #0F2A47;
-}
-
-/* Ближайшие часы */
-.wcard__hours {
+/* ---- влажность, ветер, ощущается ---- */
+.wband__stats {
   list-style: none;
   margin: 0;
-  padding: 16px 0 0;
-  border-top: 1px solid #EEF1F5;
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 4px;
-  text-align: center;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
+.wband__stats li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 10px 16px;
+}
+.wband__stats svg { flex: none; color: #F2B705; }
+.wband__stats span { display: block; font-size: 13px; color: #B9C8D9; }
+.wband__stats b { display: block; font-size: 16px; }
 
-.wcard__hours li {
+/* ---- ближайшие часы: на широком экране все в ряд, на телефоне прокрутка ---- */
+.wband__hours {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(68px, 1fr);
+  gap: 8px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding-bottom: 4px;
+}
+.wband__hours li {
+  scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  font-size: 13px;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  padding: 12px 6px;
+  font-size: 14px;
+  color: #DCE6F1;
 }
+.wband__hours li:first-child { background: rgba(242, 183, 5, 0.16); }
+.wband__hours span { font-size: 12px; color: #000; }
+.wband__hours b { font-weight: 600; color: #000; }
 
-.wcard__hours span {
-  font-size: 12px;
-  color: #4A5968;
-}
-
-.wcard__hours b {
-  font-weight: 600;
-}
-
-/* Адаптация для телефонов */
-@media (max-width: 480px) {
-  .hero {
-    padding: 24px 12px;
-  }
-
-  .wcard {
-    padding: 18px;
-  }
-
-  .wcard__temp {
-    font-size: 40px;
-  }
-
-  .wcard__stats {
-    gap: 5px;
-  }
-
-  .wcard__stats li {
-    padding: 8px 6px;
-    font-size: 11px;
-  }
-
-  .wcard__stats b {
-    font-size: 14px;
-  }
-
-  .wcard__hours li {
-    font-size: 11px;
+/* ---- телефон ---- */
+@media (max-width: 560px) {
+  .wband__now { flex-wrap: wrap; gap: 12px 16px; }
+  .wband__temp { font-size: 48px; }
+  .wband__place {
+    flex-basis: 100%;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 12px;
+    padding-left: 0;
+    border-left: 0;
   }
 }
