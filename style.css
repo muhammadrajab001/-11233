@@ -1,11 +1,15 @@
 body {
   margin: 0;
   font-family: Inter, system-ui, sans-serif;
+<<<<<<< HEAD
   color: #16222E;
+=======
+>>>>>>> 07bc0ad928e685cb28bd56726762cd43eaeaee77
 }
 
 /* тёмный фон баннера (для примера) */
 .hero {
+<<<<<<< HEAD
   padding: 68px 34px;
 }
 
@@ -95,3 +99,39 @@ body {
 }
 .wcard__hours span { font-size: 12px; color: #4A5968; }
 .wcard__hours b { font-weight: 600; }
+=======
+  padding: 48px 24px;
+}
+
+/* плашка с приветствием и погодой */
+.greet {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #000;
+  border-radius: 24px;
+  padding: 8px 18px 8px 14px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.greet svg {
+  flex: none;
+}
+
+/* блок с погодой: "Душанбе +10°C" */
+.greet__weather {
+  font-weight: 500;
+  color: #000;
+  border-left: 1px solid #38557A;
+  padding-left: 10px;
+}
+
+/* пока погода не загрузилась, блок и разделитель скрыты */
+.greet__weather:empty {
+  display: none;
+}
+>>>>>>> 07bc0ad928e685cb28bd56726762cd43eaeaee77

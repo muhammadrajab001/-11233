@@ -1,10 +1,17 @@
 (function () {
   // ---- Настройки ----
+<<<<<<< HEAD
   var LAT = 38.5598;
   var LON = 68.787;
   var CACHE_MIN = 30;   // как часто обновлять данные (минуты)
   var HOURS_SHOWN = 6;  // сколько ближайших часов показывать
   var LOOKAHEAD = 24;   // на сколько часов вперёд искать смену погоды
+=======
+  var CITY = 'Душанбе';
+  var LAT = 38.5598;
+  var LON = 68.787;
+  var CACHE_MIN = 30; // как часто обновлять погоду (минуты)
+>>>>>>> 07bc0ad928e685cb28bd56726762cd43eaeaee77
 
   // ---- Иконки (контуры 24×24) ----
   var ICONS = {
@@ -15,10 +22,41 @@
     snow:  'M20 17.58A5 5 0 0 0 18 8h-1.26A8 8 0 1 0 4 16.25 M8 16h.01 M8 20h.01 M12 18h.01 M12 22h.01 M16 16h.01 M16 20h.01'
   };
 
+<<<<<<< HEAD
   // ---- Тексты состояния ----
   var TEXT = { clear: 'Осмони соф', cloud: 'Абрнок', rain: 'Борон', snow: 'Барф' };
 
   function $(id) { return document.getElementById(id); }
+=======
+  var elIcon = document.getElementById('greet-icon');
+  var elText = document.getElementById('greet-text');
+  var elWeather = document.getElementById('greet-weather');
+
+  // ---- 1. Приветствие по времени суток (время на устройстве посетителя) ----
+  var h = new Date().getHours();
+  var greeting;
+  if (h >= 5 && h < 12) {
+    greeting = 'Субҳатон ба хайр';      // утро
+  } else if (h >= 12 && h < 18) {
+    greeting = 'Рӯзатон ба хайр';       // день
+  } else if (h >= 18 && h < 23) {
+    greeting = 'Шоматон ба хайр';       // вечер
+  } else {
+    greeting = 'Шабатон ба хайр';       // ночь
+  }
+  elText.textContent = greeting + '!';
+
+  // значок по умолчанию, пока нет данных о погоде: солнце днём, луна ночью
+  var isNight = h < 6 || h >= 18;
+  elIcon.setAttribute('d', ICONS[isNight ? 'moon' : 'sun']);
+
+  // ---- 2. Погода (Open-Meteo, ключ не нужен) ----
+  function formatTemp(t) {
+    var r = Math.round(t);
+    var sign = r > 0 ? '+' : (r < 0 ? '\u2212' : '');
+    return sign + Math.abs(r) + '\u00B0C';
+  }
+>>>>>>> 07bc0ad928e685cb28bd56726762cd43eaeaee77
 
   // код погоды WMO -> тип значка
   function iconKind(code, isDay) {
@@ -28,6 +66,7 @@
     return 'rain'; // дождь, морось, ливень, гроза
   }
 
+<<<<<<< HEAD
   // группа для сравнения: солнце и луна считаются одним состоянием «ясно»
   function group(kind) {
     return (kind === 'sun' || kind === 'moon') ? 'clear' : kind;
@@ -96,23 +135,56 @@
     var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (saved && Date.now() - saved.ts < CACHE_MIN * 60000) {
       render(saved.data);
+=======
+  function show(tempText, kind) {
+    elIcon.setAttribute('d', ICONS[kind]);
+    elWeather.textContent = CITY + ' ' + tempText;
+  }
+
+  var KEY = 'greet-weather';
+
+  // берём из кэша, чтобы не обращаться к API на каждой странице
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (saved && Date.now() - saved.ts < CACHE_MIN * 60000) {
+      show(saved.temp, saved.kind);
+>>>>>>> 07bc0ad928e685cb28bd56726762cd43eaeaee77
       return;
     }
   } catch (e) {}
 
   var url = 'https://api.open-meteo.com/v1/forecast' +
     '?latitude=' + LAT + '&longitude=' + LON +
+<<<<<<< HEAD
     '&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day' +
     '&hourly=temperature_2m,weather_code,is_day' +
     '&wind_speed_unit=ms&forecast_days=2&timezone=Asia%2FDushanbe';
+=======
+    '&current=temperature_2m,weather_code,is_day' +
+    '&timezone=Asia%2FDushanbe';
+>>>>>>> 07bc0ad928e685cb28bd56726762cd43eaeaee77
 
   fetch(url)
     .then(function (r) { return r.json(); })
     .then(function (data) {
+<<<<<<< HEAD
       render(data);
       try {
         localStorage.setItem(KEY, JSON.stringify({ data: data, ts: Date.now() }));
       } catch (e) {}
     })
     .catch(showError);
+=======
+      var c = data.current;
+      var temp = formatTemp(c.temperature_2m);
+      var kind = iconKind(c.weather_code, c.is_day === 1);
+      show(temp, kind);
+      try {
+        localStorage.setItem(KEY, JSON.stringify({ temp: temp, kind: kind, ts: Date.now() }));
+      } catch (e) {}
+    })
+    .catch(function () {
+      // нет сети или API недоступен: остаётся только приветствие
+    });
+>>>>>>> 07bc0ad928e685cb28bd56726762cd43eaeaee77
 })();
